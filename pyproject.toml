@@ -1,0 +1,74 @@
+[project]
+name = "ptfuchp"
+version = "0.0.2"
+description = "Prototype-guided Federated Unsupervised Cross-Modal Hashing"
+dependencies = [
+    "flwr[simulation]>=1.24.0",
+    "torch==2.10.0",
+    "torchvision==0.25.0+cu126",
+    "fast-pytorch-kmeans",
+    "h5py",
+    "scipy",
+    "wandb",
+]
+
+[tool.flwr.app]
+publisher = "phish"
+
+[tool.flwr.app.components]
+serverapp = "ptfuchp_v2.server_app:app"
+clientapp = "ptfuchp_v2.client_app:app"
+
+[tool.flwr.app.config]
+seed = 1024
+datafile = "flickr.mat"      # data file name
+data_dir = "./data/"        # the basic data dir
+
+num_of_server_rounds = 3
+num_of_client = 10
+fraction_train = 0.01
+fraction_evaluate = 0.01
+min_train_nodes = 1
+min_evaluate_nodes = 1
+
+local_epochs = 1            # for models that participating in params aggregation
+local_epochs_private = 1    # for projectors, who do not ...
+
+bit = 16    # for hash code lenght
+batch_size = 256
+num_clusters = 24  # for prototypes
+temperature = 0.26
+ts = 0.81
+ss = 0.81
+alpha = 0.1
+
+K = 4096
+T = 0.9
+momentum = 0.4
+
+# for margin loss
+shift = 1.0
+margin = 0.2
+
+warmup_epoch = 1
+
+num_hiden_layers_img = 3
+num_hiden_layers_txt = 2
+learning_rate_img = 0.0001
+learning_rate_txt = 0.0001
+learning_rate_img_private = 0.00001
+learning_rate_txt_private = 0.00001
+
+weight_decay = 0.000001
+weight_decay_p = 0.000001
+
+#optimizer = "Adam"
+nce = 0
+
+# Projector checkpoint: "state" (context.state, fast, memory accumulates) or "disk" (models_cur.pt, persistent)
+projector_checkpoint = "state"
+
+
+# todo: fraction_evaluate,
+# todo: - and _
+# todo: flwr config list
